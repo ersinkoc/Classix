@@ -1,0 +1,194 @@
+# @oxog/classix - LLM Guide
+
+@oxog/classix is a zero-dependency utility library for managing CSS classes in JavaScript/TypeScript. It combines class concatenation, Tailwind CSS conflict resolution, and variant management.
+
+## Quick Reference
+
+### cx() - Class Concatenation
+Merge CSS class names with intelligent filtering.
+```javascript
+import { cx } from '@oxog/classix';
+
+cx('foo', 'bar')           // 'foo bar'
+cx('foo', false, 'bar')     // 'foo bar' (falsy filtered)
+cx({ foo: true, bar: false }) // 'foo'
+cx(['foo', null, 'bar'])      // 'foo bar'
+```
+
+### merge() - Tailwind Conflict Resolution
+Resolve Tailwind CSS class conflicts using last-wins strategy.
+```javascript
+import { merge } from '@oxog/classix/merge';
+
+merge('p-4 p-2')           // 'p-2'
+merge('px-4 p-4')           // 'p-4 px-4'
+merge('text-red-500 text-sm', { color: 'blue-500', fontSize: 'lg' })
+                              // 'text-blue-500 text-lg'
+```
+
+### cn() - Tailwind + Merge (shorthand)
+`cn()` = `cx()` + `merge()`
+```javascript
+import { cn } from '@oxog/classix/tailwind';
+
+cn('p-4', isActive && 'bg-blue-500', className)
+                              // Merges and concatenates
+```
+
+### variants() - Component Variant System
+Create type-safe variant functions with compound support.
+```javascript
+import { variants } from '@oxog/classix/variants';
+
+const button = variants({
+  base: 'font-medium rounded',
+  variants: {
+    intent: {
+      primary: 'bg-blue-500 text-white',
+      secondary: 'bg-gray-100 text-gray-900',
+    },
+    size: {
+      sm: 'px-2 py-1 text-sm',
+      lg: 'px-6 py-3 text-lg',
+    },
+  },
+  compounds: [
+    { intent: 'primary', size: 'lg', class: 'shadow-lg' },
+  ],
+  defaults: { intent: 'primary', size: 'sm' },
+});
+
+button({ intent: 'secondary', size: 'lg' })
+// 'font-medium rounded bg-gray-100 text-gray-900 px-6 py-3 text-lg shadow-lg'
+```
+
+### slots() - Multi-Slot Variant System
+Apply variants to multiple component slots.
+```javascript
+import { slots } from '@oxog/classix/variants';
+
+const card = slots({
+  slots: {
+    root: 'rounded-xl border',
+    header: 'px-6 py-4',
+    content: 'px-6 py-4',
+  },
+  variants: {
+    variant: {
+      elevated: { root: 'shadow-lg' },
+      bordered: { root: 'border-2' },
+    },
+  },
+});
+
+const { root, header, content } = card({ variant: 'elevated' });
+root()      // 'rounded-xl border shadow-lg'
+header()    // 'px-6 py-4'
+content()   // 'px-6 py-4'
+```
+
+## Responsive Variants
+
+Both `variants()` and `slots()` support responsive values:
+```javascript
+const component = variants({
+  variants: {
+    padding: {
+      sm: 'p-2',
+      md: 'p-4',
+      lg: 'p-6',
+    },
+  },
+  responsive: true,
+});
+
+component({ padding: { base: 'sm', md: 'md', lg: 'lg' } })
+// 'p-2 md:p-4 lg:p-6'
+```
+
+## Type Inference
+
+Full TypeScript support with auto-completion:
+```typescript
+const button = variants({
+  variants: {
+    intent: { primary: '...', secondary: '...' },
+    size: { sm: '...', lg: '...' },
+  },
+});
+
+// Auto-inferred types:
+type ButtonProps = {
+  intent?: 'primary' | 'secondary';
+  size?: 'sm' | 'lg';
+  class?: string;
+  className?: string;
+};
+```
+
+## Bundle Sizes
+
+- `cx()`: 248B gzipped
+- `merge()`: 2.0KB gzipped
+- `cn()`: 1.9KB gzipped
+- `variants()`: 840B gzipped
+- `full`: 2.5KB gzipped
+
+## Usage Patterns
+
+### React Component
+```javascript
+function Button({ intent, size, className }) {
+  const button = variants({
+    base: 'rounded font-medium',
+    variants: {
+      intent: { primary: 'bg-blue-500', secondary: 'bg-gray-100' },
+      size: { sm: 'px-2 py-1', lg: 'px-6 py-3' },
+    },
+  });
+
+  return <button className={button({ intent, size, class: className })} />;
+}
+```
+
+### Conditional Classes
+```javascript
+cn(
+  'base-class',
+  isActive && 'active-class',
+  isDisabled && 'opacity-50',
+  className
+)
+```
+
+### Dynamic Class Merging
+```javascript
+merge(
+  'p-4 text-sm',
+  'p-2'         // Overrides p-4
+  'text-lg'      // Overrides text-sm
+)
+// 'p-2 text-lg'
+```
+
+## API Summary
+
+| Function | Purpose | Import From |
+|----------|---------|-------------|
+| `cx()` | Concatenate classes | `@oxog/classix` |
+| `merge()` | Resolve Tailwind conflicts | `@oxog/classix/merge` |
+| `createMerge()` | Create custom merge | `@oxog/classix/merge` |
+| `cn()` | Tailwind + Merge combo | `@oxog/classix/tailwind` |
+| `variants()` | Component variants | `@oxog/classix/variants` |
+| `slots()` | Multi-slot variants | `@oxog/classix/variants` |
+
+## Key Features
+
+- Zero dependencies
+- Tree-shakeable
+- TypeScript-first
+- Tailwind CSS optimized
+- Responsive design support
+- Compound variants
+- Default values
+- Class override support

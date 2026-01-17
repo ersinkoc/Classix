@@ -1,0 +1,81 @@
+{
+  "name": "@oxog/classix",
+  "version": "1.0.0",
+  "description": "A tiny, modular className utility with conditional classes, Tailwind merge, and type-safe variants",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./merge": {
+      "import": { "types": "./dist/merge/index.d.ts", "default": "./dist/merge/index.js" },
+      "require": { "types": "./dist/merge/index.d.cts", "default": "./dist/merge/index.cjs" }
+    },
+    "./tailwind": {
+      "import": { "types": "./dist/tailwind/index.d.ts", "default": "./dist/tailwind/index.js" },
+      "require": { "types": "./dist/tailwind/index.d.cts", "default": "./dist/tailwind/index.cjs" }
+    },
+    "./variants": {
+      "import": { "types": "./dist/variants/index.d.ts", "default": "./dist/variants/index.js" },
+      "require": { "types": "./dist/variants/index.d.cts", "default": "./dist/variants/index.cjs" }
+    },
+    "./full": {
+      "import": { "types": "./dist/full/index.d.ts", "default": "./dist/full/index.js" },
+      "require": { "types": "./dist/full/index.d.cts", "default": "./dist/full/index.cjs" }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ersinkoc/classix.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ersinkoc/classix/issues"
+  },
+  "homepage": "https://classix.oxog.dev",
+  "author": "Ersin Koç",
+  "license": "MIT",
+  "keywords": [
+    "classnames",
+    "clsx",
+    "tailwind",
+    "tailwind-merge",
+    "cva",
+    "class-variance-authority",
+    "variants",
+    "className",
+    "css",
+    "utility",
+    "typescript",
+    "zero-dependency"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src/",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm run test:coverage"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^2.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "tsup": "^8.0.0",
+    "@types/node": "^22.0.0",
+    "prettier": "^3.0.0",
+    "eslint": "^9.0.0"
+  }
+}
