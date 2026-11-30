@@ -1,4 +1,4 @@
-import { describe, it, expect, bench } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { cx } from '../../src/index';
 
 describe('cx', () => {

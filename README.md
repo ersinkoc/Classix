@@ -14,7 +14,7 @@ A tiny, modular className utility with conditional classes, Tailwind merge, and 
 - **Zero dependencies** - No runtime dependencies
 - **Tree-shakeable** - Import only what you need
 - **Type-safe** - Full TypeScript with excellent inference
-- **Tiny bundles** - Core is just 248B gzipped
+- **Tiny bundles** - Core is just ~240B gzipped
 
 ## Installation
 
@@ -30,11 +30,11 @@ yarn add @oxog/classix
 
 | Import | Size | Description |
 |--------|------|-------------|
-| `@oxog/classix` | **248B** | `cx()` conditional classes |
-| `@oxog/classix/merge` | **2.0KB** | `merge()`, `createMerge()` Tailwind merge |
-| `@oxog/classix/tailwind` | **1.9KB** | `cn()` merge + conditional combined |
-| `@oxog/classix/variants` | **840B** | `variants()`, `slots()` variant system |
-| `@oxog/classix/full` | **2.5KB** | All exports combined |
+| `@oxog/classix` | **~0.25KB** | `cx()` conditional classes |
+| `@oxog/classix/merge` | **~3.4KB** | `merge()`, `createMerge()` Tailwind merge |
+| `@oxog/classix/tailwind` | **~3.3KB** | `cn()` merge + conditional combined |
+| `@oxog/classix/variants` | **~0.8KB** | `variants()`, `slots()` variant system |
+| `@oxog/classix/full` | **~3.9KB** | All exports combined |
 
 ## Quick Start
 
@@ -67,6 +67,16 @@ import { cn } from '@oxog/classix/tailwind';
 // Last class wins for conflicts
 cn('p-4 text-red-500', 'p-8');             // 'text-red-500 p-8'
 cn('px-4 py-2', 'p-8');                    // 'p-8'
+
+// Independent utilities are kept
+cn('px-4 py-2');                           // 'px-4 py-2'
+cn('border border-red-500 bg-cover');      // 'border border-red-500 bg-cover'
+cn('p-4', 'px-2');                         // 'p-4 px-2' (px-2 refines p-4)
+
+// Modifiers (in any order), important and negative values
+cn('md:hover:p-2', 'hover:md:p-4');        // 'hover:md:p-4'
+cn('!p-4', '!p-2');                        // '!p-2'
+cn('m-4', '-m-2');                         // '-m-2'
 
 // With conditionals
 cn('p-4', isActive && 'bg-blue-500', className);
@@ -189,7 +199,25 @@ import { merge, createMerge, type MergeConfig } from '@oxog/classix/merge';
 
 merge(...inputs: ClassValue[]): string
 createMerge(config: MergeConfig): typeof merge
+
+// Tailwind v3 prefix/separator options
+const twMerge = createMerge({ prefix: 'tw-' });
+twMerge('tw-p-4', 'tw-p-8');               // 'tw-p-8'
+
+// Custom class groups: entries ending in '-' are prefixes, others exact names
+const customMerge = createMerge({
+  extend: {
+    classGroups: { elevation: ['elevation-'] },
+    conflictingClassGroups: { elevation: ['shadow'] }, // elevation-* overrides shadow-*
+  },
+});
+customMerge('elevation-1', 'elevation-3'); // 'elevation-3'
 ```
+
+`merge()` covers the common Tailwind utility groups (spacing, sizing, layout,
+flexbox/grid, typography, backgrounds, borders, rings, outlines, shadows,
+transforms, transitions). It is smaller than `tailwind-merge` and does not read
+your Tailwind config, so register custom utilities with `createMerge({ extend })`.
 
 ### Tailwind
 
@@ -207,6 +235,10 @@ import { variants, slots, type VariantProps, type SlotProps } from '@oxog/classi
 variants(config): (props?) => string
 slots(config): (props?) => Record<string, (className?) => string>
 ```
+
+Variant props are inferred from the config: unknown values are type errors,
+`true`/`false` keys accept booleans (`disabled: true`), and `{ base, sm, md, ... }`
+objects are accepted when `responsive: true`. Both `class` and `className` are appended.
 
 ### Full Bundle
 
@@ -245,5 +277,5 @@ MIT - Created by [Ersin Koc](https://github.com/ersinkoc)
 ## Links
 
 - [npm](https://www.npmjs.com/package/@oxog/classix)
-- [GitHub](https://github.com/ersinkoc/classix)
+- [GitHub](https://github.com/ersinkoc/Classix)
 - [Website](https://classix.oxog.dev)

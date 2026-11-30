@@ -1,79 +1,57 @@
 import { cx } from '../core/cx';
-import type { ClassValue } from '../types';
-import { parseClasses } from './parse';
+import type { ClassValue, MergeConfig } from '../types';
+import { createClassifier, getDefaultClassifier, parseClasses, type Classifier, type ParseConfig } from './parse';
 
+/**
+ * Joins class values like `cx()` and resolves Tailwind conflicts: for classes
+ * in the same group with the same modifiers the last one wins, and a later
+ * shorthand (`p-4`) removes earlier longhands (`px-2`, `pt-1`).
+ */
 export function merge(...inputs: ClassValue[]): string {
-  const config = { prefix: '', separator: ':' };
-  return mergeWithConfig(config, inputs);
+  return mergeWithConfig({}, getDefaultClassifier(), inputs);
 }
 
-export function createMerge(
-  config: {
-    prefix?: string;
-    separator?: string;
-    extend?: {
-      classGroups?: Record<string, string[]>;
-      conflictingClassGroups?: Record<string, string[]>;
-    };
-  } = {}
-): typeof merge {
-  const mergedConfig = {
+/** Creates a merge function with a custom prefix, separator and/or extra class groups. */
+export function createMerge(config: MergeConfig = {}): typeof merge {
+  const parseConfig: ParseConfig = {
     prefix: config.prefix ?? '',
-    separator: config.separator ?? ':',
+    separator: config.separator || ':',
   };
+  const classifier = config.extend ? createClassifier(config.extend) : getDefaultClassifier();
 
-  return (...inputs: ClassValue[]) => mergeWithConfig(mergedConfig, inputs);
+  return (...inputs: ClassValue[]) => mergeWithConfig(parseConfig, classifier, inputs);
 }
 
-function mergeWithConfig(
-  config: { prefix: string; separator: string },
-  inputs: ClassValue[]
-): string {
+function mergeWithConfig(config: ParseConfig, classifier: Classifier, inputs: ClassValue[]): string {
   const joined = cx(...inputs);
-
   if (!joined) return '';
 
-  const tokens = parseClasses(joined, config);
+  const tokens = parseClasses(joined, config, classifier);
+  const seen = new Set<string>();
+  const kept: string[] = [];
 
-  const grouped = new Map<string, typeof tokens>();
-  const ungrouped: typeof tokens = [];
-
-  for (const token of tokens) {
+  // Walk backwards so the last class of each group wins, then restore order.
+  for (const token of tokens.reverse()) {
     if (!token.groupId) {
-      ungrouped.push(token);
-    } else {
-      const key = token.modifier
-        ? `${token.modifier}:${token.groupId}`
-        : token.groupId;
-
-      if (!grouped.has(key)) {
-        grouped.set(key, []);
+      // Non-Tailwind classes are only de-duplicated (keeping the last occurrence).
+      // Grouped keys always contain `\0`; this namespace never does.
+      const id = `\u0001${token.original}`;
+      if (!seen.has(id)) {
+        seen.add(id);
+        kept.push(token.original);
       }
-      grouped.get(key)!.push(token);
+      continue;
+    }
+
+    const scope = `${token.modifier ?? ''}${token.important ? '!' : ''}\0`;
+    if (seen.has(scope + token.groupId)) continue;
+
+    kept.push(token.original);
+    seen.add(scope + token.groupId);
+    for (const conflict of classifier.conflicts.get(token.groupId) ?? []) {
+      seen.add(scope + conflict);
     }
   }
 
-  const result: typeof tokens = [];
-
-  for (const group of grouped.values()) {
-    const lastToken = group[group.length - 1];
-    if (lastToken) {
-      result.push(lastToken);
-    }
-  }
-
-  for (const token of ungrouped) {
-    result.push(token);
-  }
-
-  const originalOrder = new Map<string, number>();
-  tokens.forEach((token, index) => {
-    originalOrder.set(token.original, index);
-  });
-
-  result.sort(
-    (a, b) => originalOrder.get(a.original)! - originalOrder.get(b.original)!
-  );
-
-  return result.map((t) => t.original).join(' ');
+  return kept.reverse().join(' ');
 }

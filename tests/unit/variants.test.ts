@@ -19,6 +19,10 @@ describe('variants', () => {
         lg: 'h-12 px-6',
         icon: 'h-10 w-10',
       },
+      disabled: {
+        true: 'opacity-50',
+        false: '',
+      },
     },
     compounds: [
       { intent: 'primary', size: 'lg', class: 'shadow-lg shadow-blue-500/25' },
@@ -187,6 +191,7 @@ describe('variants', () => {
         responsive: true,
       });
 
+      // @ts-expect-error -- 'md' is not a size; unknown values are ignored at runtime
       const result = responsive({ size: { base: 'sm', lg: 'md' } });
       expect(result).toContain('size-sm');
       expect(result).not.toContain('lg:');

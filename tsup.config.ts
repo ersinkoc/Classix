@@ -10,7 +10,9 @@ export default defineConfig({
   ],
   format: ['cjs', 'esm'],
   dts: true,
-  splitting: false,
+  // Shared chunks: every subpath uses the same `cx`/`merge` implementation and
+  // the same lazily-built class-group tables instead of a private copy each.
+  splitting: true,
   sourcemap: true,
   clean: true,
   treeshake: true,

@@ -4,6 +4,10 @@ export type {
   VariantSchema,
   DefaultVariants,
   VariantProps,
+  VariantSelection,
+  VariantValue,
   CompoundVariant,
 } from './types';
-export type { SlotSchema, SlotVariants, SlotProps } from './slots';
+export type { VariantConfig, VariantFunctionProps } from './variants';
+export type { SlotSchema, SlotVariants, SlotVariantSchema, SlotSelection, SlotConfig, SlotProps } from './slots';
+export type { ResponsiveValue, Breakpoint } from './responsive';

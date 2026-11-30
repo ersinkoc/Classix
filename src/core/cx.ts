@@ -1,5 +1,13 @@
 import type { ClassValue } from '../types';
 
+const hasOwn = Object.prototype.hasOwnProperty;
+
+/**
+ * Builds a class string from strings, numbers, arrays and `{ className: condition }`
+ * objects. Falsy values are skipped. Only an object's own enumerable keys are
+ * used, so properties inherited from a prototype (including a polluted
+ * `Object.prototype`) never leak into the output.
+ */
 export function cx(...inputs: ClassValue[]): string {
   let result = '';
   let i = 0;
@@ -9,18 +17,18 @@ export function cx(...inputs: ClassValue[]): string {
   for (; i < inputs.length; i++) {
     if ((value = inputs[i])) {
       if (typeof value === 'string' || typeof value === 'number' || typeof value === 'bigint') {
-        result && (result += ' ');
+        if (result) result += ' ';
         result += value;
       } else if (Array.isArray(value)) {
         const nested = cx(...value);
         if (nested) {
-          result && (result += ' ');
+          if (result) result += ' ';
           result += nested;
         }
       } else if (typeof value === 'object') {
         for (key in value) {
-          if (value[key]) {
-            result && (result += ' ');
+          if (hasOwn.call(value, key) && value[key]) {
+            if (result) result += ' ';
             result += key;
           }
         }

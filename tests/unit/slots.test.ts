@@ -1,4 +1,4 @@
-import { describe, it, expect, bench } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { slots } from '../../src/variants/index';
 import type { SlotProps } from '../../src/variants/index';
 
@@ -289,6 +289,7 @@ describe('slots', () => {
           },
         },
       });
+      // @ts-expect-error -- 'md' is not a size; unknown values are ignored at runtime
       const { root } = card({ size: { base: 'sm', lg: 'md' } });
       const result = root();
       expect(result).toContain('class-sm');

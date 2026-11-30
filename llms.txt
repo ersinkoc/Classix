@@ -20,10 +20,16 @@ Resolve Tailwind CSS class conflicts using last-wins strategy.
 ```javascript
 import { merge } from '@oxog/classix/merge';
 
-merge('p-4 p-2')           // 'p-2'
-merge('px-4 p-4')           // 'p-4 px-4'
-merge('text-red-500 text-sm', { color: 'blue-500', fontSize: 'lg' })
-                              // 'text-blue-500 text-lg'
+merge('p-4 p-2')                       // 'p-2'
+merge('px-4 p-4')                      // 'p-4' (shorthand overrides earlier longhand)
+merge('p-4 px-2')                      // 'p-4 px-2' (later longhand refines shorthand)
+merge('text-red-500 text-sm', 'text-blue-500 text-lg')
+                                       // 'text-blue-500 text-lg'
+
+// Custom groups
+import { createMerge } from '@oxog/classix/merge';
+const custom = createMerge({ extend: { classGroups: { elevation: ['elevation-'] } } });
+custom('elevation-1 elevation-3')      // 'elevation-3'
 ```
 
 ### cn() - Tailwind + Merge (shorthand)

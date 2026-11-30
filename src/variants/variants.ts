@@ -1,96 +1,62 @@
 import { cx } from '../core/cx';
-import type { ClassValue } from '../types';
-import type {
-  VariantSchema,
-  DefaultVariants,
-  CompoundVariant,
-} from './types';
+import type { VariantSchema, DefaultVariants, CompoundVariant, VariantSelection } from './types';
 import { isResponsiveValue, applyResponsive } from './responsive';
+import { own, joinClasses } from './lookup';
 
-export interface VariantConfig<V extends VariantSchema> {
+export interface VariantConfig<V extends VariantSchema, R extends boolean = boolean> {
   base?: string | string[];
   variants: V;
   compounds?: CompoundVariant<V>[];
   defaults?: DefaultVariants<V>;
-  responsive?: boolean;
+  /** Accept `{ base, sm, md, ... }` objects as variant values. */
+  responsive?: R;
 }
 
-export type VariantFunctionProps<V extends VariantSchema> =
-  & { class?: string; className?: string };
+export type VariantFunctionProps<V extends VariantSchema, R extends boolean = false> = VariantSelection<V, R> & {
+  class?: string;
+  className?: string;
+};
 
-export function variants<V extends VariantSchema>(
-  config: VariantConfig<V>
-): (props?: VariantFunctionProps<V>) => string {
+export function variants<V extends VariantSchema, R extends boolean = false>(
+  config: VariantConfig<V, R>
+): (props?: VariantFunctionProps<V, R>) => string {
   return (props = {}) => {
     const { class: cls, className, ...variantProps } = props;
     const result: string[] = [];
 
     if (config.base) {
-      result.push(
-        Array.isArray(config.base) ? config.base.join(' ') : config.base
-      );
+      result.push(joinClasses(config.base));
     }
 
-    const effectiveProps = { ...config.defaults, ...variantProps };
+    const effectiveProps: Record<string, unknown> = { ...config.defaults, ...variantProps };
 
     for (const [key, value] of Object.entries(effectiveProps)) {
-      if (value === undefined || value === null || !config.variants[key as keyof V]) {
+      const variantConfig = own(config.variants, key);
+      if (value === undefined || value === null || !variantConfig) {
         continue;
       }
 
-      const variantConfig = config.variants[key as keyof V];
-
       if (config.responsive && isResponsiveValue(value)) {
-        const classesFn = (val: any) => {
-          const classes = (variantConfig as any)[val];
-          return classes
-            ? Array.isArray(classes)
-              ? classes.join(' ')
-              : classes
-            : '';
-        };
-        result.push(applyResponsive(value, classesFn));
+        result.push(applyResponsive(value, (val) => joinClasses(own(variantConfig, val))));
       } else if (typeof value !== 'object') {
-        const variantClasses = (variantConfig as any)[value as string];
-        if (Array.isArray(variantClasses)) {
-          result.push(variantClasses.join(' '));
-        } else if (variantClasses) {
-          result.push(variantClasses as string);
-        }
+        result.push(joinClasses(own(variantConfig, value)));
       }
     }
 
-    if (config.compounds) {
-      for (const compound of config.compounds) {
-        const { class: compoundClass, className: compoundClassName, ...conditions } = compound;
+    for (const compound of config.compounds ?? []) {
+      const { class: compoundClass, className: compoundClassName, ...conditions } = compound;
 
-        let matches = true;
+      const matches = Object.entries(conditions).every(([key, expected]) => {
+        const actual = effectiveProps[key];
+        return Array.isArray(expected) ? expected.includes(actual) : actual === expected;
+      });
 
-        for (const [key, expected] of Object.entries(conditions)) {
-          const actual = (effectiveProps as any)[key];
-
-          if (Array.isArray(expected)) {
-            if (!expected.includes(actual as any)) {
-              matches = false;
-              break;
-            }
-          } else {
-            if (actual !== expected) {
-              matches = false;
-              break;
-            }
-          }
-        }
-
-        if (matches && (compoundClass || compoundClassName)) {
-          result.push(compoundClass || compoundClassName!);
-        }
+      if (matches) {
+        result.push(compoundClass ?? '', compoundClassName ?? '');
       }
     }
 
-    if (cls || className) {
-      result.push(cls || className!);
-    }
+    result.push(cls ?? '', className ?? '');
 
     return cx(...result);
   };

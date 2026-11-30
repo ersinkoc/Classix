@@ -5,6 +5,59 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-11-30
+
+### Fixed
+
+- `merge()`/`cn()` dropped classes that do not conflict: `px-4 py-2` became `py-2`,
+  `mt-2 mb-4` became `mb-4`, `p-4 px-2` lost `p-4`, and `gap-x/gap-y`, `translate-x/y`,
+  `scale-x/y`, `col-span/col-start` were collapsed. Classes are now classified by exact
+  name or longest prefix, and shorthand/longhand conflicts only remove earlier longhands.
+- `merge()` treated colors and other utilities sharing a prefix as one group:
+  `bg-red-500 bg-cover`, `border border-red-500`, `border-2 border-solid`,
+  `ring-2 ring-offset-2`, `ring-2 ring-blue-500`, `text-red-500 text-ellipsis` and
+  `shadow-lg shadow-red-500` now keep both classes.
+- `merge()` did not resolve stacked modifiers (`md:hover:p-2 hover:md:p-4`), arbitrary
+  variants containing `:` (`[&:hover]:p-2`), negative values (`m-4 -m-2`), important
+  classes (`!p-4 !p-2`, `p-4!`) or arbitrary properties (`[color:red] [color:blue]`).
+- `merge()` reordered non-Tailwind classes and kept duplicates (`a b a` became `b a a`);
+  it now keeps the original order and the last occurrence.
+- `createMerge({ extend })` ignored `classGroups` and `conflictingClassGroups`.
+- `createMerge({ prefix })` merged unprefixed classes as Tailwind utilities
+  (`p-4 tw-p-2` lost the unrelated `p-4`); multi-character separators were not split.
+- `cx()` (and everything built on it) emitted keys inherited from the prototype chain,
+  so a polluted `Object.prototype` leaked class names; only own keys are used now.
+  `variants()`/`slots()` likewise only resolve own variant keys and values.
+- `variants()` dropped `className` when `class` was also passed (same for compound
+  variants); both are appended now.
+- Types: `variants()` functions only accepted `class`/`className`, so every documented
+  call such as `button({ intent: 'danger' })` failed to compile and `VariantProps` had no
+  variant keys. Props are now inferred from the config (with boolean `true`/`false`
+  keys and responsive objects when `responsive: true`). `slots()` now rejects unknown
+  variant values.
+- Types: `MergeConfig` was not exported from `@oxog/classix/merge` as documented.
+
+### Added
+
+- `@oxog/classix/variants` exports `VariantSelection`, `VariantValue`, `VariantConfig`,
+  `VariantFunctionProps`, `SlotVariantSchema`, `SlotSelection`, `SlotConfig`,
+  `ResponsiveValue` and `Breakpoint` types; `@oxog/classix/full` re-exports all of them.
+- More Tailwind groups in `merge()`: inset, z-index, flex/grow/shrink/basis, grid
+  placement, place-*, size, overflow axes, side-specific borders and radii, outline,
+  text overflow/wrap/decoration/transform, background image/origin, transforms and more.
+- `"./package.json"` export, `test:package` check of the packed archive (ESM, CJS and
+  NodeNext types) with smoke tests, and a CI workflow for Node 18-24.
+
+### Changed
+
+- Builds use code splitting, so all subpaths share one implementation
+  (`cx` from `@oxog/classix` is the same function as from `@oxog/classix/full`).
+- `merge`/`cn` bundles grew to about 3.3 KB gzipped because of the larger group table.
+- The publish workflow is manual-only (npm trusted publishing); `prepublishOnly` runs
+  lint, typecheck, tests with coverage, build and the package check.
+- `typecheck` also checks the tests; `lint` covers `src` and `tests` with zero warnings.
+- `repository`/`bugs` URLs use the repository's exact name (`ersinkoc/Classix`).
+
 ## [1.0.0] - 2026-01-17
 
 ### Added
