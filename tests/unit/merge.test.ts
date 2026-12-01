@@ -225,4 +225,13 @@ describe('merge', () => {
       expect(merge('text-left', 'text-center')).toBe('text-center');
     });
   });
+
+  describe('extension groups', () => {
+    it('should let an extension group claim an exact class over the built-in group', () => {
+      const custom = createMerge({ extend: { classGroups: { layoutFlex: ['flex'] } } });
+      // `flex` now belongs to `layoutFlex`, so it no longer conflicts with `block`
+      expect(custom('block flex')).toBe('block flex');
+      expect(merge('block flex')).toBe('flex');
+    });
+  });
 });

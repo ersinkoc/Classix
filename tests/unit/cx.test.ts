@@ -151,5 +151,10 @@ describe('cx', () => {
       expect(cx(...args)).toBe(args.join(' '));
     });
   });
-});
 
+  describe('non-class truthy values', () => {
+    it('should skip a bare `true`', () => {
+      expect(cx('a', true, 'b')).toBe('a b');
+    });
+  });
+});
