@@ -151,11 +151,6 @@ customMerge('p-2', 'p-4') // => 'p-4'`}
             classes (kept and de-duplicated) until you register them with <C>createMerge({'{'} extend {'}'})</C>.
           </li>
           <li>It is smaller and less exhaustive than <C>tailwind-merge</C>.</li>
-          <li>
-            Tailwind v3 color-opacity utilities are currently classified as colors, so{' '}
-            <C>cn('bg-blue-500 bg-opacity-50')</C> returns <C>'bg-opacity-50'</C>. Prefer the slash
-            syntax (<C>bg-blue-500/50</C>).
-          </li>
         </List>
         <Note>
           <C>cx</C> never merges; <C>variants</C> and <C>slots</C> are built on <C>cx</C>, so wrap their

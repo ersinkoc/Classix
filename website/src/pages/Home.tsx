@@ -80,7 +80,7 @@ button(props) // => 'inline-flex items-center rounded-md font-medium bg-gray-100
 
 const sizes: [string, string, string][] = [
   ['@oxog/classix', 'cx', '0.24 KB'],
-  ['@oxog/classix/variants', 'variants, slots', '0.81 KB'],
+  ['@oxog/classix/variants', 'variants, slots', '0.82 KB'],
   ['@oxog/classix/tailwind', 'cn', '3.3 KB'],
   ['@oxog/classix/merge', 'merge, createMerge', '3.3 KB'],
   ['@oxog/classix/full', 'everything above', '3.9 KB'],
@@ -296,7 +296,7 @@ export function Home() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4 text-center">Pay for What You Import</h2>
           <p className="text-slate-600 dark:text-slate-300 mb-6 text-center">
-            Each entry point bundles only the code it needs. Sizes of version 1.1.0, bundled and
+            Each entry point bundles only the code it needs. Sizes of version 1.1.1, bundled and
             minified with esbuild, then gzipped.
           </p>
           <Table head={['Import', 'Exports', 'Min + gzip']} rows={sizes} />

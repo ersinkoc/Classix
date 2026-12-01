@@ -92,9 +92,8 @@ const button = variants({
 type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'> &
   Omit<VariantProps<typeof button>, 'class'>
 
-// Destructuring defaults matter: an explicit \`undefined\` would replace the
-// variants() default instead of falling back to it.
-export function Button({ intent = 'primary', size = 'md', loading = false, className, ...rest }: ButtonProps) {
+// Undefined props fall back to the variants() defaults.
+export function Button({ intent, size, loading, className, ...rest }: ButtonProps) {
   return (
     <button
       {...rest}
@@ -198,7 +197,7 @@ export function Examples() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
         <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-4">Examples</h1>
         <p className="text-lg text-slate-600 dark:text-slate-300 mb-8">
-          Practical patterns with classix. Every snippet is type-checked against @oxog/classix 1.1.0.
+          Practical patterns with classix. Every snippet is type-checked against @oxog/classix 1.1.1.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">

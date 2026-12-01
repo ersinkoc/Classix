@@ -138,9 +138,8 @@ chip({ color: 'red', size: 'sm' }) // => 'bg-red-100 text-xs font-semibold'`}
 
       <Section title="Defaults, null and undefined">
         <P>
-          Defaults apply when a key is <em>omitted</em>. <C>null</C> overrides the default and applies
-          no classes for that variant. An explicit <C>undefined</C> currently does the same as{' '}
-          <C>null</C> (it does not fall back to the default), which differs from cva.
+          Defaults apply when a key is omitted or <C>undefined</C>, so optional component props can be
+          forwarded as-is. <C>null</C> overrides the default and applies no classes for that variant.
         </P>
         <CodeBlock
           code={`import { variants } from '@oxog/classix/variants'
@@ -153,14 +152,9 @@ const text = variants({
 text() // => 'text-sm'
 text({}) // => 'text-sm'
 text({ size: null }) // => ''
-text({ size: undefined }) // => ''`}
+text({ size: undefined }) // => 'text-sm'`}
           language="typescript"
         />
-        <Note>
-          When forwarding component props that may be <C>undefined</C>, give them a default in the
-          destructuring pattern (<C>{"{ size = 'sm' }"}</C>) or leave the key out, so the default
-          still applies.
-        </Note>
       </Section>
 
       <Section title="Responsive Variants">

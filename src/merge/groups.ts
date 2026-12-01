@@ -124,6 +124,7 @@ const groups: Record<string, GroupEntry[]> = {
   textOverflow: ['text-ellipsis', 'text-clip'],
   textWrap: ['text-wrap', 'text-nowrap', 'text-balance', 'text-pretty'],
   textColor: ['text-'],
+  textOpacity: ['text-opacity-'],
   textDecoration: ['underline', 'overline', 'line-through', 'no-underline'],
   textTransform: ['uppercase', 'lowercase', 'capitalize', 'normal-case'],
   underlineOffset: ['underline-offset-'],
@@ -145,6 +146,7 @@ const groups: Record<string, GroupEntry[]> = {
     ['bg-', isBgImage],
   ],
   bgColor: ['bg-'],
+  bgOpacity: ['bg-opacity-'],
 
   // Borders (side-specific width/color groups are generated below)
   borderWidth: ['border', ['border-', isWidth]],
@@ -152,12 +154,14 @@ const groups: Record<string, GroupEntry[]> = {
   borderCollapse: ['border-collapse', 'border-separate'],
   borderSpacing: ['border-spacing-'],
   borderColor: ['border-'],
+  borderOpacity: ['border-opacity-'],
   rounded: ['rounded', 'rounded-'],
   ringWidth: ['ring', ['ring-', isWidth]],
   ringInset: ['ring-inset'],
   ringOffsetWidth: [['ring-offset-', isWidth]],
   ringOffsetColor: ['ring-offset-'],
   ringColor: ['ring-'],
+  ringOpacity: ['ring-opacity-'],
   outlineStyle: [
     'outline', 'outline-none', 'outline-hidden', 'outline-solid', 'outline-dashed', 'outline-dotted',
     'outline-double',

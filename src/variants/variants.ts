@@ -1,7 +1,7 @@
 import { cx } from '../core/cx';
 import type { VariantSchema, DefaultVariants, CompoundVariant, VariantSelection } from './types';
 import { isResponsiveValue, applyResponsive } from './responsive';
-import { own, joinClasses } from './lookup';
+import { own, joinClasses, withDefaults } from './lookup';
 
 export interface VariantConfig<V extends VariantSchema, R extends boolean = boolean> {
   base?: string | string[];
@@ -28,7 +28,7 @@ export function variants<V extends VariantSchema, R extends boolean = false>(
       result.push(joinClasses(config.base));
     }
 
-    const effectiveProps: Record<string, unknown> = { ...config.defaults, ...variantProps };
+    const effectiveProps = withDefaults(config.defaults, variantProps);
 
     for (const [key, value] of Object.entries(effectiveProps)) {
       const variantConfig = own(config.variants, key);

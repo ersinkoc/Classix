@@ -1,7 +1,7 @@
 import { cx } from '../core/cx';
 import type { VariantSchema, StringToBoolean } from './types';
 import { isResponsiveValue, applyResponsive, type ResponsiveValue } from './responsive';
-import { own, joinClasses } from './lookup';
+import { own, joinClasses, withDefaults } from './lookup';
 
 export type SlotSchema = Record<string, string | string[]>;
 
@@ -33,7 +33,7 @@ export function slots<S extends SlotSchema, SV extends SlotVariantSchema<S> = Re
   config: SlotConfig<S, SV>
 ): (props?: SlotSelection<SV>) => { [K in keyof S]: (className?: string) => string } {
   return (props = {}) => {
-    const effectiveProps: Record<string, unknown> = { ...config.defaults, ...props };
+    const effectiveProps = withDefaults(config.defaults, props);
     const variantsConfig = config.variants as SlotVariantSchema<S> | undefined;
 
     const result = {} as { [K in keyof S]: (className?: string) => string };

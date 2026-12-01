@@ -2,7 +2,7 @@ import { BookOpen, Combine, Layers, LayoutTemplate, FileCode } from 'lucide-reac
 
 export const GITHUB_URL = 'https://github.com/ersinkoc/Classix'
 export const NPM_URL = 'https://www.npmjs.com/package/@oxog/classix'
-export const VERSION = '1.1.0'
+export const VERSION = '1.1.1'
 
 export const docsNav = [
   {

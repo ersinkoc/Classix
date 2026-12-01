@@ -219,3 +219,36 @@ describe('variants: ignored values', () => {
     expect(card({ tone: null }).root()).toBe('card');
   });
 });
+
+describe('1.1.1 regressions', () => {
+  it('variants(): explicit undefined falls back to the default, null opts out', () => {
+    const b = variants({
+      variants: { intent: { a: 'A', b: 'B' }, size: { sm: 'S' } },
+      defaults: { intent: 'a', size: 'sm' },
+      compounds: [{ intent: 'a', size: 'sm', class: 'AS' }],
+    });
+    expect(b({ intent: undefined, size: undefined })).toBe('A S AS');
+    expect(b({ intent: null })).toBe('S');
+    expect(b({ intent: 'b' })).toBe('B S');
+  });
+
+  it('slots(): explicit undefined falls back to the default', () => {
+    const card = slots({
+      slots: { root: 'r', title: 't' },
+      variants: { tone: { dark: { root: 'bg-black', title: 'text-white' } } },
+      defaults: { tone: 'dark' },
+    });
+    const s = card({ tone: undefined });
+    expect(s.root()).toBe('r bg-black');
+    expect(s.title()).toBe('t text-white');
+  });
+
+  it('merge(): Tailwind v3 color-opacity utilities do not replace colors', () => {
+    expect(cn('bg-blue-500 bg-opacity-50')).toBe('bg-blue-500 bg-opacity-50');
+    expect(cn('text-red-500 text-opacity-50')).toBe('text-red-500 text-opacity-50');
+    expect(cn('border-red-500 border-opacity-25')).toBe('border-red-500 border-opacity-25');
+    expect(cn('ring-blue-500 ring-opacity-50')).toBe('ring-blue-500 ring-opacity-50');
+    expect(cn('bg-opacity-50 bg-opacity-75')).toBe('bg-opacity-75');
+    expect(cn('bg-red-500 bg-blue-500')).toBe('bg-blue-500');
+  });
+});

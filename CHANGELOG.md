@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-01
+
+### Fixed
+
+- `variants()` and `slots()`: an explicit `undefined` prop now falls back to the default
+  instead of removing it, so optional component props can be forwarded as-is
+  (`button({ intent: props.intent })`). `null` still opts out of a variant.
+- `merge()`/`cn()`: Tailwind v3 color-opacity utilities (`bg-opacity-*`, `text-opacity-*`,
+  `border-opacity-*`, `ring-opacity-*`) were classified as colors and removed the color:
+  `cn('bg-blue-500 bg-opacity-50')` returned `'bg-opacity-50'`.
+
+### Added
+
+- Documentation website at https://classix.oxog.dev.
+
 ## [1.1.0] - 2026-11-30
 
 ### Fixed
