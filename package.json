@@ -6,6 +6,22 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "merge": [
+        "./dist/merge/index.d.ts"
+      ],
+      "tailwind": [
+        "./dist/tailwind/index.d.ts"
+      ],
+      "variants": [
+        "./dist/variants/index.d.ts"
+      ],
+      "full": [
+        "./dist/full/index.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "import": {
@@ -106,13 +122,16 @@
     "node": ">=18"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.0",
     "@types/node": "^22.0.0",
     "@vitest/coverage-v8": "^4.1.12",
-    "eslint": "^9.0.0",
+    "eslint": "^10.0.0",
+    "globals": "^17.0.0",
     "prettier": "^3.0.0",
-    "tsup": "^8.0.0",
-    "typescript": "^5.7.0",
+    "publint": "^0.3.25",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^4.1.12"
   }

@@ -1,5 +1,6 @@
 import type { ClassValue } from '../types';
 
+// eslint-disable-next-line @typescript-eslint/unbound-method -- only ever called as hasOwn.call(obj, key)
 const hasOwn = Object.prototype.hasOwnProperty;
 
 /**

@@ -1,8 +1,10 @@
+// eslint-disable-next-line @typescript-eslint/unbound-method -- only ever called as hasOwn.call(obj, key)
 const hasOwn = Object.prototype.hasOwnProperty;
 
 /** Reads an own property only, so inherited/polluted prototype keys never resolve. */
 export function own<T>(record: Record<string, T> | undefined, key: unknown): T | undefined {
   if (record == null || key == null) return undefined;
+  // eslint-disable-next-line @typescript-eslint/no-base-to-string -- variant values (string, number, boolean) are looked up by their string form
   const name = String(key);
   return hasOwn.call(record, name) ? record[name] : undefined;
 }

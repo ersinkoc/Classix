@@ -10,7 +10,7 @@ export function isResponsiveValue<T>(value: unknown): value is { base?: T } & { 
 
 export function applyResponsive<T>(value: ResponsiveValue<T>, classes: (val: T) => string): string {
   if (!isResponsiveValue<T>(value)) {
-    return classes(value as T);
+    return classes(value);
   }
 
   const parts: string[] = [];
