@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- README: the `cn` and slots examples contain JSX but were marked as TypeScript, and the `Button` component example did not compile under `strict` (`function Button({ className, ...props })` left both implicitly `any`, TS7031). Both blocks are now `tsx` and `Button` takes `ComponentProps<'button'>` from React.
+
+### Technical
+
+- Every TypeScript/TSX example of the README runs as a test (`tests/readme/`, the JSX is rendered by a small string factory, no React needed), with a drift guard that fails when a README example changes without the test and checks that every name the README imports is exported by that entry point.
+
 ## [1.2.2] - 2026-12-02
 
 ### Added

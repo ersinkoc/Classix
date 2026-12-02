@@ -3,7 +3,9 @@
   "compilerOptions": {
     "noEmit": true,
     "rootDir": ".",
-    "types": ["node", "vitest/globals"]
+    "types": ["node", "vitest/globals"],
+    // tests/readme renders the README's JSX with its own factory (`@jsx h` pragma)
+    "jsx": "react"
   },
   "include": ["src/**/*", "tests/**/*"],
   "exclude": [

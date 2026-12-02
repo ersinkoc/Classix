@@ -61,7 +61,8 @@ cx('a', { b: true }, ['c', 'd'], null);    // 'a b c d'
 
 ### 2. Tailwind Merge (`merge`, `cn`)
 
-```typescript
+```tsx
+import type { ComponentProps } from 'react';
 import { cn } from '@oxog/classix/tailwind';
 
 // Last class wins for conflicts
@@ -82,7 +83,7 @@ cn('m-4', '-m-2');                         // '-m-2'
 cn('p-4', isActive && 'bg-blue-500', className);
 
 // Component pattern
-function Button({ className, ...props }) {
+function Button({ className, ...props }: ComponentProps<'button'>) {
   return (
     <button
       className={cn('px-4 py-2 rounded font-medium', className)}
@@ -151,7 +152,7 @@ button({ size: { base: 'sm', md: 'md', lg: 'lg' } });
 
 ### 5. Slot-Based Variants (Unique Feature!)
 
-```typescript
+```tsx
 import { slots } from '@oxog/classix/variants';
 
 const card = slots({
