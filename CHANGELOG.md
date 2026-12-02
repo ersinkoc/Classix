@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-02
+
 ### Added
 
 - Consumer type fixtures (`tests/package/import.mts`, `require.cts`) type-check `cx`, `merge`, `cn`, `variants` and `slots` (including `as const` configs) against the packed archive under `moduleResolution: NodeNext`, ESM and CommonJS.
