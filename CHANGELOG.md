@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Consumer type fixtures (`tests/package/import.mts`, `require.cts`) type-check `cx`, `merge`, `cn`, `variants` and `slots` (including `as const` configs) against the packed archive under `moduleResolution: NodeNext`, ESM and CommonJS.
+
+### Fixed
+
+- `variants()` / `slots()` types rejected readonly arrays, so configs declared `as const` (or with `readonly` class lists) failed to compile (`TS2345: The type 'readonly [...]' is 'readonly' and cannot be assigned to the mutable type 'string[]'`) although they work at runtime. `base`, variant and slot class lists and compound conditions (`{ size: sizes }` with `const sizes = ['sm', 'lg'] as const`) now accept readonly arrays. `VariantSchema`, `SlotSchema`, `SlotVariantSchema` and `CompoundVariant` accept `readonly string[]` in addition to `string[]`.
+- `variants()` rejected a whole config declared `as const` when it had `compounds`, because `compounds` was typed as a mutable array. It now accepts readonly arrays.
+- `cx()` (and `merge()` / `cn()`) threw `RangeError: Maximum call stack size exceeded` for an array argument with about 150,000 items or more, because nested arrays were spread into a recursive call. Arrays are now iterated.
+
 ## [1.2.1] - 2026-12-02
 
 ### Fixed

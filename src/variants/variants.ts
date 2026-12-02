@@ -4,9 +4,9 @@ import { isResponsiveValue, applyResponsive } from './responsive';
 import { own, joinClasses, withDefaults } from './lookup';
 
 export interface VariantConfig<V extends VariantSchema, R extends boolean = boolean> {
-  base?: string | string[];
+  base?: string | readonly string[];
   variants: V;
-  compounds?: CompoundVariant<V>[];
+  compounds?: readonly CompoundVariant<V>[];
   defaults?: DefaultVariants<V>;
   /** Accept `{ base, sm, md, ... }` objects as variant values. */
   responsive?: R;

@@ -3,18 +3,18 @@ import type { VariantSchema, StringToBoolean } from './types';
 import { isResponsiveValue, applyResponsive, type ResponsiveValue } from './responsive';
 import { own, joinClasses, withDefaults } from './lookup';
 
-export type SlotSchema = Record<string, string | string[]>;
+export type SlotSchema = Record<string, string | readonly string[]>;
 
 /** Per-variant, per-slot classes: `{ size: { sm: { root: '...', title: '...' } } }`. */
 export type SlotVariantSchema<S extends SlotSchema> = Record<
   string,
-  Record<string, Partial<Record<keyof S, string | string[]>>>
+  Record<string, Partial<Record<keyof S, string | readonly string[]>>>
 >;
 
 /** @deprecated Kept for compatibility; `slots()` now infers variants as {@link SlotVariantSchema}. */
 export type SlotVariants<S extends SlotSchema, V extends VariantSchema> = {
   [VK in keyof V]?: {
-    [VV in keyof V[VK]]?: Partial<Record<keyof S, string | string[]>>;
+    [VV in keyof V[VK]]?: Partial<Record<keyof S, string | readonly string[]>>;
   };
 };
 

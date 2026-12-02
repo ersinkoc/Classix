@@ -10,6 +10,15 @@ const hasOwn = Object.prototype.hasOwnProperty;
  * `Object.prototype`) never leak into the output.
  */
 export function cx(...inputs: ClassValue[]): string {
+  return join(inputs);
+}
+
+/**
+ * Loops over an array instead of spreading it into `cx(...)`: a spread passes
+ * every item as a call argument, which overflows the stack for very large
+ * arrays (~150k items).
+ */
+function join(inputs: readonly ClassValue[]): string {
   let result = '';
   let i = 0;
   let value: ClassValue;
@@ -21,7 +30,7 @@ export function cx(...inputs: ClassValue[]): string {
         if (result) result += ' ';
         result += value;
       } else if (Array.isArray(value)) {
-        const nested = cx(...value);
+        const nested = join(value);
         if (nested) {
           if (result) result += ' ';
           result += nested;

@@ -9,8 +9,9 @@ export function own<T>(record: Record<string, T> | undefined, key: unknown): T |
   return hasOwn.call(record, name) ? record[name] : undefined;
 }
 
-export function joinClasses(classes: string | string[] | undefined): string {
-  return Array.isArray(classes) ? classes.join(' ') : classes || '';
+export function joinClasses(classes: string | readonly string[] | undefined): string {
+  // `typeof` rather than Array.isArray: the latter does not narrow readonly arrays
+  return typeof classes === 'string' ? classes : classes ? classes.join(' ') : '';
 }
 
 /**
