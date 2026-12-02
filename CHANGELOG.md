@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-02
+
 ### Fixed
 
 - `variants()`: compound variants compared values with `===`, so a boolean variant selected as `true` did not match a compound written as `'true'` (and `'false'` did not match `false`), although both forms select the same variant and are accepted by the types. Compounds now treat `true`/`'true'` and `false`/`'false'` as the same value.
