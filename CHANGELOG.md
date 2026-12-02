@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-02
+
 ### Documentation
 
 - README: the `cn` and slots examples contain JSX but were marked as TypeScript, and the `Button` component example did not compile under `strict` (`function Button({ className, ...props })` left both implicitly `any`, TS7031). Both blocks are now `tsx` and `Button` takes `ComponentProps<'button'>` from React.
