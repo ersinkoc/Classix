@@ -197,7 +197,7 @@ export function Examples() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
         <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-4">Examples</h1>
         <p className="text-lg text-slate-600 dark:text-slate-300 mb-8">
-          Practical patterns with classix. Every snippet is type-checked against @oxog/classix 1.1.1.
+          Practical patterns with classix. Every snippet is type-checked against @oxog/classix 1.2.0.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">

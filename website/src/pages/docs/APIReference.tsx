@@ -3,7 +3,7 @@ import { DocPage, Section, Signature, P, C, Table } from '../../components/Prose
 
 export function APIReference() {
   return (
-    <DocPage title="API Reference" lead="Every export of @oxog/classix 1.1.1, grouped by entry point.">
+    <DocPage title="API Reference" lead="Every export of @oxog/classix 1.2.0, grouped by entry point.">
       {/* Core */}
       <Section title="@oxog/classix">
         <Signature>cx(...inputs: ClassValue[]): string</Signature>
