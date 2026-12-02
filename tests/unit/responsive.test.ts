@@ -37,10 +37,7 @@ describe('responsive', () => {
     });
 
     it('should handle multiple breakpoints', () => {
-      const result = applyResponsive(
-        { base: 'sm', md: 'md', lg: 'lg' },
-        (val) => `class-${val}`
-      );
+      const result = applyResponsive({ base: 'sm', md: 'md', lg: 'lg' }, (val) => `class-${val}`);
       expect(result).toBe('class-sm md:class-md lg:class-lg');
     });
 
@@ -49,16 +46,11 @@ describe('responsive', () => {
         { base: 'xs', sm: 'sm', md: 'md', lg: 'lg', xl: 'xl', '2xl': '2xl' },
         (val) => `class-${val}`
       );
-      expect(result).toBe(
-        'class-xs sm:class-sm md:class-md lg:class-lg xl:class-xl 2xl:class-2xl'
-      );
+      expect(result).toBe('class-xs sm:class-sm md:class-md lg:class-lg xl:class-xl 2xl:class-2xl');
     });
 
     it('should handle multi-word classes', () => {
-      const result = applyResponsive(
-        { base: 'sm', md: 'lg' },
-        (val) => `h-8 px-3 text-${val}`
-      );
+      const result = applyResponsive({ base: 'sm', md: 'lg' }, (val) => `h-8 px-3 text-${val}`);
       expect(result).toBe('h-8 px-3 text-sm md:h-8 md:px-3 md:text-lg');
     });
 
@@ -71,10 +63,7 @@ describe('responsive', () => {
     });
 
     it('should handle undefined breakpoints', () => {
-      const result = applyResponsive(
-        { base: 'sm', lg: 'lg' },
-        (val) => `class-${val}`
-      );
+      const result = applyResponsive({ base: 'sm', lg: 'lg' }, (val) => `class-${val}`);
       expect(result).toBe('class-sm lg:class-lg');
     });
 
@@ -84,9 +73,8 @@ describe('responsive', () => {
     });
 
     it('should handle empty breakpoints (skip undefined)', () => {
-      const result = applyResponsive(
-        { base: 'sm', md: undefined, lg: 'lg' },
-        (val) => (val ? `class-${val}` : '')
+      const result = applyResponsive({ base: 'sm', md: undefined, lg: 'lg' }, (val) =>
+        val ? `class-${val}` : ''
       );
       expect(result).toContain('class-sm');
       expect(result).toContain('lg:class-lg');
@@ -118,9 +106,8 @@ describe('responsive', () => {
         lg: ['h-12', 'px-6'],
       };
 
-      const result = applyResponsive(
-        { base: 'sm', lg: 'lg' },
-        (val) => variantClasses[val as keyof typeof variantClasses].join(' ')
+      const result = applyResponsive({ base: 'sm', lg: 'lg' }, (val) =>
+        variantClasses[val as keyof typeof variantClasses].join(' ')
       );
 
       expect(result).toContain('h-8');
@@ -128,4 +115,3 @@ describe('responsive', () => {
     });
   });
 });
-

@@ -22,21 +22,54 @@ const isWidth = (v: string): boolean => isNumber(v) || isArbitraryLength(v);
 const isTextSize = (v: string): boolean =>
   /^(xs|sm|base|lg|([2-9])?xl)(\/.+)?$/.test(v) || isArbitraryLength(v);
 const isShadowArbitrary = (v: string): boolean => /^\[.*_.*\]$/.test(v);
-const isBgImage = (v: string): boolean => /^\[(url\(|image:|(linear|radial|conic)-gradient)/.test(v);
+const isBgImage = (v: string): boolean =>
+  /^\[(url\(|image:|(linear|radial|conic)-gradient)/.test(v);
 const isBgSize = (v: string): boolean => /^\[(length|size):/.test(v);
 const isBgPosition = (v: string): boolean => /^\[position:/.test(v);
 const isFlexValue = (v: string): boolean => isNumber(v) || isArbitrary(v);
 
 const SIDES = ['x', 'y', 't', 'r', 'b', 'l', 's', 'e'] as const;
-const CORNERS = ['t', 'r', 'b', 'l', 's', 'e', 'tl', 'tr', 'br', 'bl', 'ss', 'se', 'ee', 'es'] as const;
+const CORNERS = [
+  't',
+  'r',
+  'b',
+  'l',
+  's',
+  'e',
+  'tl',
+  'tr',
+  'br',
+  'bl',
+  'ss',
+  'se',
+  'ee',
+  'es',
+] as const;
 
 const groups: Record<string, GroupEntry[]> = {
   // Layout
   display: [
-    'block', 'inline-block', 'inline', 'flex', 'inline-flex', 'grid', 'inline-grid', 'table',
-    'inline-table', 'table-caption', 'table-cell', 'table-column', 'table-column-group',
-    'table-footer-group', 'table-header-group', 'table-row-group', 'table-row', 'flow-root',
-    'contents', 'list-item', 'hidden',
+    'block',
+    'inline-block',
+    'inline',
+    'flex',
+    'inline-flex',
+    'grid',
+    'inline-grid',
+    'table',
+    'inline-table',
+    'table-caption',
+    'table-cell',
+    'table-column',
+    'table-column-group',
+    'table-footer-group',
+    'table-header-group',
+    'table-row-group',
+    'table-row',
+    'flow-root',
+    'contents',
+    'list-item',
+    'hidden',
   ],
   position: ['static', 'fixed', 'absolute', 'relative', 'sticky'],
   visibility: ['visible', 'invisible', 'collapse'],
@@ -85,8 +118,15 @@ const groups: Record<string, GroupEntry[]> = {
   justifyItems: ['justify-items-'],
   justifySelf: ['justify-self-'],
   alignContent: [
-    'content-normal', 'content-center', 'content-start', 'content-end', 'content-between',
-    'content-around', 'content-evenly', 'content-baseline', 'content-stretch',
+    'content-normal',
+    'content-center',
+    'content-start',
+    'content-end',
+    'content-between',
+    'content-around',
+    'content-evenly',
+    'content-baseline',
+    'content-stretch',
   ],
   content: ['content-'],
   alignItems: ['items-'],
@@ -113,8 +153,16 @@ const groups: Record<string, GroupEntry[]> = {
   // Typography
   fontSize: [['text-', isTextSize]],
   fontWeight: [
-    'font-thin', 'font-extralight', 'font-light', 'font-normal', 'font-medium', 'font-semibold',
-    'font-bold', 'font-extrabold', 'font-black', ['font-', (v) => /^\[\d+\]$/.test(v)],
+    'font-thin',
+    'font-extralight',
+    'font-light',
+    'font-normal',
+    'font-medium',
+    'font-semibold',
+    'font-bold',
+    'font-extrabold',
+    'font-black',
+    ['font-', (v) => /^\[\d+\]$/.test(v)],
   ],
   fontFamily: ['font-'],
   fontStyle: ['italic', 'not-italic'],
@@ -136,13 +184,34 @@ const groups: Record<string, GroupEntry[]> = {
   bgClip: ['bg-clip-'],
   bgOrigin: ['bg-origin-'],
   bgPosition: [
-    'bg-bottom', 'bg-center', 'bg-left', 'bg-left-bottom', 'bg-left-top', 'bg-right',
-    'bg-right-bottom', 'bg-right-top', 'bg-top', ['bg-', isBgPosition],
+    'bg-bottom',
+    'bg-center',
+    'bg-left',
+    'bg-left-bottom',
+    'bg-left-top',
+    'bg-right',
+    'bg-right-bottom',
+    'bg-right-top',
+    'bg-top',
+    ['bg-', isBgPosition],
   ],
-  bgRepeat: ['bg-repeat', 'bg-no-repeat', 'bg-repeat-x', 'bg-repeat-y', 'bg-repeat-round', 'bg-repeat-space'],
+  bgRepeat: [
+    'bg-repeat',
+    'bg-no-repeat',
+    'bg-repeat-x',
+    'bg-repeat-y',
+    'bg-repeat-round',
+    'bg-repeat-space',
+  ],
   bgSize: ['bg-auto', 'bg-cover', 'bg-contain', ['bg-', isBgSize]],
   bgImage: [
-    'bg-none', 'bg-radial', 'bg-conic', 'bg-gradient-to-', 'bg-linear-', 'bg-radial-', 'bg-conic-',
+    'bg-none',
+    'bg-radial',
+    'bg-conic',
+    'bg-gradient-to-',
+    'bg-linear-',
+    'bg-radial-',
+    'bg-conic-',
     ['bg-', isBgImage],
   ],
   bgColor: ['bg-'],
@@ -150,7 +219,14 @@ const groups: Record<string, GroupEntry[]> = {
 
   // Borders (side-specific width/color groups are generated below)
   borderWidth: ['border', ['border-', isWidth]],
-  borderStyle: ['border-solid', 'border-dashed', 'border-dotted', 'border-double', 'border-hidden', 'border-none'],
+  borderStyle: [
+    'border-solid',
+    'border-dashed',
+    'border-dotted',
+    'border-double',
+    'border-hidden',
+    'border-none',
+  ],
   borderCollapse: ['border-collapse', 'border-separate'],
   borderSpacing: ['border-spacing-'],
   borderColor: ['border-'],
@@ -163,7 +239,12 @@ const groups: Record<string, GroupEntry[]> = {
   ringColor: ['ring-'],
   ringOpacity: ['ring-opacity-'],
   outlineStyle: [
-    'outline', 'outline-none', 'outline-hidden', 'outline-solid', 'outline-dashed', 'outline-dotted',
+    'outline',
+    'outline-none',
+    'outline-hidden',
+    'outline-solid',
+    'outline-dashed',
+    'outline-dotted',
     'outline-double',
   ],
   outlineWidth: [['outline-', isWidth]],
@@ -172,8 +253,17 @@ const groups: Record<string, GroupEntry[]> = {
 
   // Effects & filters
   shadow: [
-    'shadow', 'shadow-2xs', 'shadow-xs', 'shadow-sm', 'shadow-md', 'shadow-lg', 'shadow-xl',
-    'shadow-2xl', 'shadow-inner', 'shadow-none', ['shadow-', isShadowArbitrary],
+    'shadow',
+    'shadow-2xs',
+    'shadow-xs',
+    'shadow-sm',
+    'shadow-md',
+    'shadow-lg',
+    'shadow-xl',
+    'shadow-2xl',
+    'shadow-inner',
+    'shadow-none',
+    ['shadow-', isShadowArbitrary],
   ],
   shadowColor: ['shadow-'],
   opacity: ['opacity-'],

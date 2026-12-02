@@ -4,7 +4,9 @@ export type ResponsiveValue<T> = T | ({ base?: T } & { [B in Breakpoint]?: T });
 
 const BREAKPOINTS: readonly Breakpoint[] = ['sm', 'md', 'lg', 'xl', '2xl', 'xxl'];
 
-export function isResponsiveValue<T>(value: unknown): value is { base?: T } & { [B in Breakpoint]?: T } {
+export function isResponsiveValue<T>(
+  value: unknown
+): value is { base?: T } & { [B in Breakpoint]?: T } {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
@@ -24,7 +26,12 @@ export function applyResponsive<T>(value: ResponsiveValue<T>, classes: (val: T) 
     if (bpValue !== undefined) {
       const bpClasses = classes(bpValue);
       if (bpClasses) {
-        parts.push(...bpClasses.split(/\s+/).filter(Boolean).map((c) => `${bp}:${c}`));
+        parts.push(
+          ...bpClasses
+            .split(/\s+/)
+            .filter(Boolean)
+            .map((c) => `${bp}:${c}`)
+        );
       }
     }
   }

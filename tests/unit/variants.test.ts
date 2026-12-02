@@ -93,8 +93,6 @@ describe('variants', () => {
       expect(result).toContain('text-sm');
     });
 
-
-
     it('should apply class override', () => {
       expect(button({ class: 'my-custom-class' })).toContain('my-custom-class');
     });
@@ -106,9 +104,7 @@ describe('variants', () => {
 
   describe('compound variants', () => {
     it('should apply compound when all conditions match', () => {
-      expect(button({ intent: 'primary', size: 'lg' })).toContain(
-        'shadow-lg shadow-blue-500/25'
-      );
+      expect(button({ intent: 'primary', size: 'lg' })).toContain('shadow-lg shadow-blue-500/25');
     });
 
     it('should not apply compound when conditions do not match', () => {
@@ -133,9 +129,7 @@ describe('variants', () => {
             secondary: 'secondary',
           },
         },
-        compounds: [
-          { variant: 'primary', className: 'compound-classname' },
-        ],
+        compounds: [{ variant: 'primary', className: 'compound-classname' }],
       });
       expect(component({ variant: 'primary' })).toContain('compound-classname');
     });

@@ -14,12 +14,15 @@ export type DefaultVariants<V extends VariantSchema> = {
 
 /** Variant selections accepted by a `variants()` function. */
 export type VariantSelection<V extends VariantSchema, R extends boolean = false> = {
-  [K in keyof V]?: (R extends true ? ResponsiveValue<VariantValue<V, K>> : VariantValue<V, K>) | null;
+  [K in keyof V]?:
+    | (R extends true ? ResponsiveValue<VariantValue<V, K>> : VariantValue<V, K>)
+    | null;
 };
 
 /** The props object accepted by a `variants()` (or `slots()`) function. */
-export type VariantProps<T extends (...args: never) => unknown> =
-  Parameters<T>[0] extends undefined ? Record<never, never> : NonNullable<Parameters<T>[0]>;
+export type VariantProps<T extends (...args: never) => unknown> = Parameters<T>[0] extends undefined
+  ? Record<never, never>
+  : NonNullable<Parameters<T>[0]>;
 
 export type CompoundVariant<V extends VariantSchema> = {
   [K in keyof V]?: VariantValue<V, K> | readonly VariantValue<V, K>[];

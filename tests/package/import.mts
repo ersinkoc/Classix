@@ -3,11 +3,21 @@
 import { cx, type ClassValue } from '@oxog/classix';
 import { merge, createMerge } from '@oxog/classix/merge';
 import { cn } from '@oxog/classix/tailwind';
-import { variants, slots, type VariantProps, type SlotProps, type CompoundVariant } from '@oxog/classix/variants';
+import {
+  variants,
+  slots,
+  type VariantProps,
+  type SlotProps,
+  type CompoundVariant,
+} from '@oxog/classix/variants';
 import * as full from '@oxog/classix/full';
 
 const values: ClassValue[] = ['a', 0, 1n, null, undefined, false, ['b', { c: true }], { d: 0 }];
-export const joined: string = cx(...values) + merge('p-2', 'p-4') + createMerge({ prefix: 'tw-' })('tw-p-2') + cn('px-2', ['p-4']);
+export const joined: string =
+  cx(...values) +
+  merge('p-2', 'p-4') +
+  createMerge({ prefix: 'tw-' })('tw-p-2') +
+  cn('px-2', ['p-4']);
 
 const sizes = ['sm', 'lg'] as const;
 const buttonConfig = {
@@ -30,7 +40,11 @@ export const props: ButtonProps = { size: 'sm', disabled: false };
 button({ size: 'xl' });
 
 type Schema = { size: { sm: string; lg: string }; disabled: { true: string; false: string } };
-export const compound: CompoundVariant<Schema> = { size: sizes, disabled: [true, 'false'], class: 'c' };
+export const compound: CompoundVariant<Schema> = {
+  size: sizes,
+  disabled: [true, 'false'],
+  class: 'c',
+};
 // @ts-expect-error - 'xl' is not a size
 export const badCompound: CompoundVariant<Schema> = { size: 'xl' };
 

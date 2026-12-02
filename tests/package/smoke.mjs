@@ -17,7 +17,11 @@ assert.equal(merge('px-4 py-2', 'bg-red-500 bg-cover'), 'px-4 py-2 bg-red-500 bg
 assert.equal(cn('px-2 py-1', 'p-4'), 'p-4');
 assert.equal(createMerge({ extend: { classGroups: { foo: ['foo-'] } } })('foo-1 foo-2'), 'foo-2');
 
-const button = variants({ base: 'btn', variants: { size: { sm: 'h-8', lg: 'h-12' } }, defaults: { size: 'sm' } });
+const button = variants({
+  base: 'btn',
+  variants: { size: { sm: 'h-8', lg: 'h-12' } },
+  defaults: { size: 'sm' },
+});
 assert.equal(button({ size: 'lg', class: 'x', className: 'y' }), 'btn h-12 x y');
 assert.equal(slots({ slots: { root: 'card' } })().root('extra'), 'card extra');
 

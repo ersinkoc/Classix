@@ -65,5 +65,6 @@ export function slots<S extends SlotSchema, SV extends SlotVariantSchema<S> = Re
   };
 }
 
-export type SlotProps<T extends (...args: never) => unknown> =
-  Parameters<T>[0] extends undefined ? Record<never, never> : NonNullable<Parameters<T>[0]>;
+export type SlotProps<T extends (...args: never) => unknown> = Parameters<T>[0] extends undefined
+  ? Record<never, never>
+  : NonNullable<Parameters<T>[0]>;

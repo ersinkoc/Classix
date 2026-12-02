@@ -9,5 +9,12 @@ export type {
   CompoundVariant,
 } from './types';
 export type { VariantConfig, VariantFunctionProps } from './variants';
-export type { SlotSchema, SlotVariants, SlotVariantSchema, SlotSelection, SlotConfig, SlotProps } from './slots';
+export type {
+  SlotSchema,
+  SlotVariants,
+  SlotVariantSchema,
+  SlotSelection,
+  SlotConfig,
+  SlotProps,
+} from './slots';
 export type { ResponsiveValue, Breakpoint } from './responsive';

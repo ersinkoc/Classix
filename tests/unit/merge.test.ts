@@ -67,9 +67,7 @@ describe('merge', () => {
   describe('conditional classes', () => {
     it('should handle boolean conditions', () => {
       const isActive = true;
-      expect(merge('base-class', isActive && 'active-class')).toBe(
-        'base-class active-class'
-      );
+      expect(merge('base-class', isActive && 'active-class')).toBe('base-class active-class');
     });
 
     it('should filter falsy conditions', () => {
@@ -104,15 +102,13 @@ describe('merge', () => {
     });
 
     it('should handle multiple modifiers', () => {
-      expect(
-        merge('hover:bg-red-500 focus:ring-2', 'hover:bg-blue-500 focus:ring-4')
-      ).toBe('hover:bg-blue-500 focus:ring-4');
+      expect(merge('hover:bg-red-500 focus:ring-2', 'hover:bg-blue-500 focus:ring-4')).toBe(
+        'hover:bg-blue-500 focus:ring-4'
+      );
     });
 
     it('should keep base and modified versions separate', () => {
-      expect(merge('bg-red-500', 'hover:bg-blue-500')).toBe(
-        'bg-red-500 hover:bg-blue-500'
-      );
+      expect(merge('bg-red-500', 'hover:bg-blue-500')).toBe('bg-red-500 hover:bg-blue-500');
     });
   });
 
@@ -164,7 +160,9 @@ describe('merge', () => {
 
     it('should handle long class strings', () => {
       const long = 'p-4 text-red-500 font-bold bg-blue-500 rounded-lg shadow-md';
-      expect(merge(long, 'p-8')).toBe('text-red-500 font-bold bg-blue-500 rounded-lg shadow-md p-8');
+      expect(merge(long, 'p-8')).toBe(
+        'text-red-500 font-bold bg-blue-500 rounded-lg shadow-md p-8'
+      );
     });
   });
 

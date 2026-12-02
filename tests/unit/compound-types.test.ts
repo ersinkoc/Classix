@@ -5,7 +5,12 @@
 import { describe, it, expect, expectTypeOf } from 'vitest';
 import { cx } from '../../src/index';
 import { merge } from '../../src/merge/index';
-import { variants, slots, type CompoundVariant, type VariantSchema } from '../../src/variants/index';
+import {
+  variants,
+  slots,
+  type CompoundVariant,
+  type VariantSchema,
+} from '../../src/variants/index';
 
 const schema = {
   disabled: { true: 'opacity-50', false: '' },
@@ -23,7 +28,9 @@ describe('CompoundVariant types', () => {
   });
 
   it('accepts arrays, including readonly ones, of valid values', () => {
-    expectTypeOf<{ size: ['sm', 'lg']; disabled: [true, 'false'] }>().toExtend<CompoundVariant<Schema>>();
+    expectTypeOf<{ size: ['sm', 'lg']; disabled: [true, 'false'] }>().toExtend<
+      CompoundVariant<Schema>
+    >();
     expectTypeOf<{ size: readonly ['sm', 'lg'] }>().toExtend<CompoundVariant<Schema>>();
     expectTypeOf<{ class: string; className: string }>().toExtend<CompoundVariant<Schema>>();
   });
@@ -68,7 +75,10 @@ describe('readonly (as const) configs', () => {
       compounds: [{ size: ['sm', 'lg'], class: 'x' }],
     } as const;
     expect(variants(withCompounds)({ size: 'lg' })).toBe('b x');
-    const card = { slots: { root: ['r1', 'r2'] }, variants: { size: { sm: { root: ['s'] } } } } as const;
+    const card = {
+      slots: { root: ['r1', 'r2'] },
+      variants: { size: { sm: { root: ['s'] } } },
+    } as const;
     expect(slots(card)({ size: 'sm' }).root()).toBe('r1 r2 s');
   });
 });

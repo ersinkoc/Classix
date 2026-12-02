@@ -12,7 +12,10 @@ export interface VariantConfig<V extends VariantSchema, R extends boolean = bool
   responsive?: R;
 }
 
-export type VariantFunctionProps<V extends VariantSchema, R extends boolean = false> = VariantSelection<V, R> & {
+export type VariantFunctionProps<
+  V extends VariantSchema,
+  R extends boolean = false,
+> = VariantSelection<V, R> & {
   class?: string;
   className?: string;
 };

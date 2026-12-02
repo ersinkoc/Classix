@@ -129,7 +129,10 @@ describe('regressions: prototype pollution', () => {
 
   it('variants and slots only resolve own variant keys', () => {
     const button = variants({ variants: { size: { sm: 'size-sm' } } });
-    const card = slots({ slots: { root: 'root' }, variants: { size: { sm: { root: 'root-sm' } } } });
+    const card = slots({
+      slots: { root: 'root' },
+      variants: { size: { sm: { root: 'root-sm' } } },
+    });
     withPollutedPrototype('evil', 'evil-class', () => {
       // @ts-expect-error -- simulating an untyped value coming from user input
       expect(button({ size: 'evil' })).toBe('');
@@ -212,7 +215,11 @@ describe('merge: class group coverage', () => {
 
 describe('variants: ignored values', () => {
   it('skips null values and props that are not variants', () => {
-    const box = variants({ base: 'box', variants: { tone: { a: 'tone-a' } }, defaults: { tone: 'a' } });
+    const box = variants({
+      base: 'box',
+      variants: { tone: { a: 'tone-a' } },
+      defaults: { tone: 'a' },
+    });
     expect(box({ tone: null })).toBe('box');
     expect(box({ other: 'x' } as never)).toBe('box tone-a');
     const card = slots({ slots: { root: 'card' }, variants: { tone: { a: { root: 'tone-a' } } } });
@@ -277,7 +284,12 @@ describe('1.2.1 regressions', () => {
     });
     const props = JSON.parse('{"__proto__": {"intent": "danger"}}') as Parameters<typeof intent>[0];
     expect(intent(props)).toBe('');
-    const card = slots({ slots: { root: 'card' }, variants: { intent: { danger: { root: 'red' } } } });
-    expect(card(JSON.parse('{"__proto__": {"intent": "danger"}}') as Parameters<typeof card>[0]).root()).toBe('card');
+    const card = slots({
+      slots: { root: 'card' },
+      variants: { intent: { danger: { root: 'red' } } },
+    });
+    expect(
+      card(JSON.parse('{"__proto__": {"intent": "danger"}}') as Parameters<typeof card>[0]).root()
+    ).toBe('card');
   });
 });

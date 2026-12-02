@@ -111,7 +111,10 @@ function modifierKey(modifiers: string[], separator: string): string {
   return sorted.join(separator);
 }
 
-export function identifyGroup(classValue: string, classifier: Classifier = getDefaultClassifier()): string | undefined {
+export function identifyGroup(
+  classValue: string,
+  classifier: Classifier = getDefaultClassifier()
+): string | undefined {
   const arbitraryProperty = /^\[([a-zA-Z-]+):.+\]$/.exec(classValue);
   if (arbitraryProperty) return `[${arbitraryProperty[1]}]`;
 

@@ -1,6 +1,12 @@
 import { cx } from '../core/cx';
 import type { ClassValue, MergeConfig } from '../types';
-import { createClassifier, getDefaultClassifier, parseClasses, type Classifier, type ParseConfig } from './parse';
+import {
+  createClassifier,
+  getDefaultClassifier,
+  parseClasses,
+  type Classifier,
+  type ParseConfig,
+} from './parse';
 
 /**
  * Joins class values like `cx()` and resolves Tailwind conflicts: for classes
@@ -22,7 +28,11 @@ export function createMerge(config: MergeConfig = {}): typeof merge {
   return (...inputs: ClassValue[]) => mergeWithConfig(parseConfig, classifier, inputs);
 }
 
-function mergeWithConfig(config: ParseConfig, classifier: Classifier, inputs: ClassValue[]): string {
+function mergeWithConfig(
+  config: ParseConfig,
+  classifier: Classifier,
+  inputs: ClassValue[]
+): string {
   const joined = cx(...inputs);
   if (!joined) return '';
 

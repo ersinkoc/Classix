@@ -51,9 +51,7 @@ describe('cn', () => {
 
     it('should handle nested conflicts with conditionals', () => {
       const isActive = true;
-      expect(cn('px-4 py-2', 'p-8', isActive && 'bg-blue-500')).toBe(
-        'p-8 bg-blue-500'
-      );
+      expect(cn('px-4 py-2', 'p-8', isActive && 'bg-blue-500')).toBe('p-8 bg-blue-500');
     });
   });
 
@@ -69,7 +67,5 @@ describe('cn', () => {
     it('should handle single class', () => {
       expect(cn('p-4')).toBe('p-4');
     });
-
-
   });
 });
