@@ -252,3 +252,32 @@ describe('1.1.1 regressions', () => {
     expect(cn('bg-red-500 bg-blue-500')).toBe('bg-blue-500');
   });
 });
+
+describe('1.2.1 regressions', () => {
+  const button = variants({
+    variants: { disabled: { true: 'opacity-50', false: '' }, size: { sm: 'p-1', lg: 'p-4' } },
+    compounds: [
+      { disabled: 'true', size: 'lg', class: 'cursor-not-allowed' },
+      { disabled: [false], size: 'sm', class: 'hover:bg-gray-100' },
+    ],
+  });
+
+  it('compounds match boolean variants given as true or "true" (was: only the same form)', () => {
+    expect(button({ disabled: true, size: 'lg' })).toBe('opacity-50 p-4 cursor-not-allowed');
+    expect(button({ disabled: 'true', size: 'lg' })).toBe('opacity-50 p-4 cursor-not-allowed');
+    expect(button({ disabled: 'false', size: 'sm' })).toBe('p-1 hover:bg-gray-100');
+    expect(button({ disabled: false, size: 'sm' })).toBe('p-1 hover:bg-gray-100');
+    expect(button({ size: 'sm' })).toBe('p-1');
+  });
+
+  it('a "__proto__" key in JSON props does not select variants for compounds (was: inherited value matched)', () => {
+    const intent = variants({
+      variants: { intent: { primary: 'bg-blue-500', danger: 'bg-red-500' } },
+      compounds: [{ intent: 'danger', class: 'ring-red-500' }],
+    });
+    const props = JSON.parse('{"__proto__": {"intent": "danger"}}') as Parameters<typeof intent>[0];
+    expect(intent(props)).toBe('');
+    const card = slots({ slots: { root: 'card' }, variants: { intent: { danger: { root: 'red' } } } });
+    expect(card(JSON.parse('{"__proto__": {"intent": "danger"}}') as Parameters<typeof card>[0]).root()).toBe('card');
+  });
+});

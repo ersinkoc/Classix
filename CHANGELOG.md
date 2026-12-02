@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `variants()`: compound variants compared values with `===`, so a boolean variant selected as `true` did not match a compound written as `'true'` (and `'false'` did not match `false`), although both forms select the same variant and are accepted by the types. Compounds now treat `true`/`'true'` and `false`/`'false'` as the same value.
+- `variants()` / `slots()`: props parsed from JSON with a `"__proto__"` key replaced the prototype of the merged props, so a compound variant could fire for a variant that was never selected (`button(JSON.parse('{"__proto__": {"intent": "danger"}}'))` added the danger compound's classes). That key is now ignored like any other unknown prop.
+
 ## [1.2.0] - 2026-12-02
 
 ### Added

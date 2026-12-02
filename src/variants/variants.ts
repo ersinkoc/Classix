@@ -47,8 +47,11 @@ export function variants<V extends VariantSchema, R extends boolean = false>(
       const { class: compoundClass, className: compoundClassName, ...conditions } = compound;
 
       const matches = Object.entries(conditions).every(([key, expected]) => {
-        const actual = effectiveProps[key];
-        return Array.isArray(expected) ? expected.includes(actual) : actual === expected;
+        // `true` and `'true'` select the same variant, so they match the same compounds
+        const actual = booleanKey(effectiveProps[key]);
+        return Array.isArray(expected)
+          ? expected.some((value) => booleanKey(value) === actual)
+          : booleanKey(expected) === actual;
       });
 
       if (matches) {
@@ -60,4 +63,9 @@ export function variants<V extends VariantSchema, R extends boolean = false>(
 
     return cx(...result);
   };
+}
+
+/** Booleans as their variant key (`true` -> `'true'`); other values unchanged. */
+function booleanKey(value: unknown): unknown {
+  return typeof value === 'boolean' ? String(value) : value;
 }

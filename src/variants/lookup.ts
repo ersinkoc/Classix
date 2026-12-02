@@ -21,7 +21,9 @@ export function withDefaults(
   defaults: object | undefined,
   props: Record<string, unknown>
 ): Record<string, unknown> {
-  const result: Record<string, unknown> = { ...defaults };
+  // No prototype: a `"__proto__"` key from JSON props stays an ordinary (ignored)
+  // key instead of replacing the prototype that compound conditions read through.
+  const result: Record<string, unknown> = Object.assign(Object.create(null) as Record<string, unknown>, defaults);
   for (const key of Object.keys(props)) {
     if (props[key] !== undefined) result[key] = props[key];
   }
