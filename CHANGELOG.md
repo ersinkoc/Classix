@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `merge()` / `cn()` resolved no conflicts for `fill-*`, `stroke-*` (color and width), `line-clamp-*`,
+  `accent-*`, `caret-*`, `decoration-*` (color, thickness and style), `columns-*`, `indent-*`,
+  `align-*`, `will-change-*`, `appearance-*` and `sr-only` / `not-sr-only`: both classes were kept.
+
 ## [1.2.3] - 2026-12-02
 
 ### Documentation

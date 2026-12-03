@@ -31,10 +31,10 @@ yarn add @oxog/classix
 | Import | Size | Description |
 |--------|------|-------------|
 | `@oxog/classix` | **~0.25KB** | `cx()` conditional classes |
-| `@oxog/classix/merge` | **~3.4KB** | `merge()`, `createMerge()` Tailwind merge |
-| `@oxog/classix/tailwind` | **~3.3KB** | `cn()` merge + conditional combined |
-| `@oxog/classix/variants` | **~0.8KB** | `variants()`, `slots()` variant system |
-| `@oxog/classix/full` | **~3.9KB** | All exports combined |
+| `@oxog/classix/merge` | **~3.5KB** | `merge()`, `createMerge()` Tailwind merge |
+| `@oxog/classix/tailwind` | **~3.5KB** | `cn()` merge + conditional combined |
+| `@oxog/classix/variants` | **~0.9KB** | `variants()`, `slots()` variant system |
+| `@oxog/classix/full` | **~4.2KB** | All exports combined |
 
 ## Quick Start
 

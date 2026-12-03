@@ -233,3 +233,32 @@ describe('merge', () => {
     });
   });
 });
+
+describe('merge: SVG, decoration and other utility groups', () => {
+  it.each([
+    ['fill-red-500 fill-blue-500', 'fill-blue-500'],
+    ['stroke-red-500 stroke-blue-500', 'stroke-blue-500'],
+    ['stroke-1 stroke-2', 'stroke-2'],
+    ['line-clamp-2 line-clamp-3', 'line-clamp-3'],
+    ['accent-red-500 accent-pink-500', 'accent-pink-500'],
+    ['caret-red-500 caret-blue-500', 'caret-blue-500'],
+    ['decoration-red-500 decoration-blue-500', 'decoration-blue-500'],
+    ['decoration-2 decoration-4', 'decoration-4'],
+    ['decoration-solid decoration-wavy', 'decoration-wavy'],
+    ['columns-2 columns-3', 'columns-3'],
+    ['indent-2 indent-4', 'indent-4'],
+    ['align-top align-middle', 'align-middle'],
+    ['will-change-auto will-change-transform', 'will-change-transform'],
+    ['appearance-none appearance-auto', 'appearance-auto'],
+    ['sr-only not-sr-only', 'not-sr-only'],
+  ])('merge(%s) keeps the last class', (input, expected) => {
+    expect(merge(input)).toBe(expected);
+  });
+
+  it('keeps classes of different groups that share a prefix', () => {
+    expect(merge('stroke-2 stroke-red-500')).toBe('stroke-2 stroke-red-500');
+    expect(merge('decoration-2 decoration-red-500 decoration-wavy')).toBe(
+      'decoration-2 decoration-red-500 decoration-wavy'
+    );
+  });
+});

@@ -284,7 +284,32 @@ const groups: Record<string, GroupEntry[]> = {
   ease: ['ease-'],
   delay: ['delay-'],
 
+  // SVG
+  fill: ['fill-'],
+  strokeWidth: [['stroke-', isWidth]],
+  stroke: ['stroke-'],
+
+  // Text decoration & layout extras
+  decorationStyle: [
+    'decoration-solid',
+    'decoration-double',
+    'decoration-dotted',
+    'decoration-dashed',
+    'decoration-wavy',
+  ],
+  decorationThickness: ['decoration-auto', 'decoration-from-font', ['decoration-', isWidth]],
+  decorationColor: ['decoration-'],
+  lineClamp: ['line-clamp-'],
+  indent: ['indent-'],
+  verticalAlign: ['align-'],
+  columns: ['columns-'],
+  srOnly: ['sr-only', 'not-sr-only'],
+
   // Interactivity
+  accent: ['accent-'],
+  caret: ['caret-'],
+  appearance: ['appearance-'],
+  willChange: ['will-change-'],
   cursor: ['cursor-'],
   pointerEvents: ['pointer-events-none', 'pointer-events-auto'],
   userSelect: ['select-none', 'select-text', 'select-all', 'select-auto'],
