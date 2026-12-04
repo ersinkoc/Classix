@@ -262,3 +262,31 @@ describe('merge: SVG, decoration and other utility groups', () => {
     );
   });
 });
+
+describe('merge: utilities that share a prefix with another group', () => {
+  it.each([
+    'bg-red-500 bg-blend-multiply',
+    'bg-red-500 bg-top-left',
+    'inset-0 inset-shadow-sm',
+    'inset-0 inset-ring-2',
+    'text-red-500 text-shadow-lg',
+    'rotate-45 rotate-x-12',
+    'font-sans font-stretch-condensed',
+    'transition-colors transition-discrete',
+  ])('merge(%s) keeps both classes', (input) => {
+    expect(merge(input)).toBe(input);
+  });
+
+  it.each([
+    ['bg-blend-multiply bg-blend-screen', 'bg-blend-screen'],
+    ['bg-center bg-top-left', 'bg-top-left'],
+    ['inset-shadow-sm inset-shadow-none', 'inset-shadow-none'],
+    ['inset-ring-red-500 inset-ring-blue-500', 'inset-ring-blue-500'],
+    ['text-shadow-sm text-shadow-lg', 'text-shadow-lg'],
+    ['rotate-x-12 rotate-x-45', 'rotate-x-45'],
+    ['font-stretch-condensed font-stretch-expanded', 'font-stretch-expanded'],
+    ['transition-normal transition-discrete', 'transition-discrete'],
+  ])('merge(%s) keeps the last class', (input, expected) => {
+    expect(merge(input)).toBe(expected);
+  });
+});

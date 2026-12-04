@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `merge()` / `cn()` dropped an unrelated class when another utility shared its prefix:
+  `bg-red-500 bg-blend-multiply` lost the background color, `inset-0 inset-shadow-sm` /
+  `inset-0 inset-ring-2` lost the positioning, and `bg-top-left` (and the other v4 corner
+  positions), `text-shadow-*`, `rotate-x/y/z-*`, `font-stretch-*` and
+  `transition-normal` / `transition-discrete` removed an earlier background color, text color,
+  rotation, font family or transition. These are now groups of their own and only conflict with
+  themselves.
+
 ## [1.2.4] - 2026-12-03
 
 ### Fixed
